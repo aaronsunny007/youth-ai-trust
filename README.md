@@ -93,3 +93,7 @@ Rscript R/08_compare_runs.R        # R vs Stata exports, tolerance 0.00001
 Run in a fresh session. `R/master.R` writes `output/r/sessionInfo.txt` and `master.log`; run `renv::init()` then `renv::snapshot()` once to lock versions.
 `stata/master.do` writes `output/stata/master.log`. Seeds are fixed in `R/00_setup.R`. Participant-level files stay out of any release (`.gitignore`).
 R packages used: dplyr, tidyr, readr, haven, survey, sandwich, nnet, ordinal, lme4, psych, lavaan, quanteda, topicmodels (optional).
+
+## Licence
+
+Code, instruments and documents: MIT (see `LICENSE`). The Ofcom survey data is not included or covered: it is (c) Ofcom, downloaded separately into `data/raw/` under Ofcom's own terms.
