@@ -1,99 +1,118 @@
-# Young people's trust in generative AI: UK research protocol, implemented
+# Young people's trust in generative AI
 
-Implements `Youth_AI_Trust_Research_Protocol.pdf` (v1.0, December 2026) using only the two analysis languages the protocol names: **R and Stata**.
-The R side has been run on the real Ofcom files and passes its 76 acceptance checks. The Stata side has not been run (no licence), so Phase 1 is not formally complete.
+[![CI](https://github.com/aaronsunny007/youth-ai-trust/actions/workflows/ci.yml/badge.svg)](https://github.com/aaronsunny007/youth-ai-trust/actions/workflows/ci.yml)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+![R >= 4.1](https://img.shields.io/badge/R-%E2%89%A5%204.1-276DC3)
 
-## Set up this machine
+A reproducible R workflow, instruments and acceptance tests for a UK research protocol on how young people trust generative AI. It reproduces the protocol's preliminary survey findings from public Ofcom data and provides tested scripts for the behavioural, measurement, interaction and Delphi phases that follow.
 
+> **Status.** Phases 1-2 (survey reproduction and youth comparison) run on real Ofcom data and match all 76 published figures checked. Phases 3-5 are built and tested on **invented** data only; no fieldwork has happened. Stata, which the protocol also names, has not been run. See [Status and limits](#status-and-limits).
+
+## Contents
+
+- [What it does](#what-it-does)
+- [Headline results](#headline-results)
+- [Quick start](#quick-start)
+- [Data](#data)
+- [Repository layout](#repository-layout)
+- [Verification](#verification)
+- [Status and limits](#status-and-limits)
+- [Documentation](#documentation)
+- [Contributing, citation, licence](#contributing-citation-licence)
+
+## What it does
+
+| Phase | Purpose | Code | State |
+|---|---|---|---|
+| 1 | Reproduce the adult survey: cohort, weighted estimates, regression family, paired model | `R/01`-`R/05`, independent check in `R/alt/` | Run on real data |
+| 2 | Compare the youth survey (13-17) on its own | `R/06` | Run on real data |
+| 3 | Source-link reading experiment: power simulation, randomisation, mixed-model analysis | `R/09`-`R/11` | Tested on invented data |
+| 4 | Scale validation (EFA, CFA, omega) and human-LLM interaction coding | `R/12`-`R/13` | Tested on invented data |
+| 5 | Delphi panel classification and Kendall's W | `R/14` | Tested on invented data |
+
+## Headline results
+
+Preliminary, descriptive, from the Ofcom Adults' Media Literacy Tracker 2025. These are checks that the pipeline reproduces the protocol, not new findings.
+
+| Measure | Result |
+|---|---|
+| Main analysis group (16-24, AI users, definite trust answer) | 391 people, from 7,533 respondents |
+| Weighted share saying they trust AI less (16-24 AI users) | 61.6% (SE 2.3) |
+| Factual users vs non-users saying "less" | 54.8% vs 61.2% |
+| Primary model, odds ratio for factual use | 0.76 (95% CI 0.48-1.19) |
+| Youth survey (13-17), saying "less" | 42.8% |
+
+Every confidence interval in the primary model includes 1: the data cannot separate a small effect from none. Full results and caveats: [`docs/final_project_report.md`](docs/final_project_report.md).
+
+## Quick start
+
+Requires R 4.1 or later. The launcher scripts target Windows PowerShell; on macOS or Linux call `Rscript` directly with the same file names.
+
+```powershell
+.\run.ps1 R\env_check.R        # installs missing R packages and lists what is ready
+.\run.ps1 R\master.R           # phases 1-2 (needs the raw data, see Data)
+.\run.ps1 R\alt\alt_master.R   # independent second implementation
+.\run.ps1 R\08b_compare_r_alt.R
+.\run.ps1 R\07_acceptance.R --no-stata
 ```
-.\run.ps1 R\env_check.R   # installs missing R packages, then lists what is ready and what is not
-.\run.ps1 R\master.R      # any R script: run.ps1 finds Rscript, which is not on PATH
-```
 
-## Phases 3-5 on invented data (pipeline test only)
+To exercise phases 3-5 without any real data (about 3 minutes; never touches `data/`):
 
 ```powershell
 .\run_synthetic.ps1
 ```
 
-Copies the scripts into `synthetic_run\` (never touching the real `data\` folders or `instruments\claim_pool.csv`), generates invented data with `R/synthetic/make_synthetic.R`, and runs `R/09` to `R/14` (about 3 minutes). It proves the scripts run end to end. Every number in `synthetic_run\output\r` is invented and not a finding: the classifier scores 1.0, the effect size and the Delphi results mean nothing.
+Every number it produces is invented and means nothing. Details for each step: [`docs/usage.md`](docs/usage.md).
 
-## Independent second R implementation (stand-in while Stata is outstanding)
+## Data
 
-`R/alt/` re-derives every Phase 1 result from the raw files with its own code (base R + `haven` only: no `survey`, `sandwich`, `dplyr`, `nnet`, no shared setup, no `cohort.rds`). Only `config/mapping.csv` (the shared codebook) is common to both.
+The Ofcom survey files are not in this repository: they are (c) Ofcom and are downloaded separately into `data/raw/`. [`data/raw/README.md`](data/raw/README.md) lists the files and expected names. Participant-level files, including everything under `data/derived/`, are excluded from the repository by design (protocol p13).
 
-```powershell
-.\run.ps1 R\alt\alt_master.R      # writes output\r2\res_*.csv
-.\run.ps1 R\08b_compare_r_alt.R    # output\r vs output\r2, id by id
-.\run.ps1 R\07_acceptance.R --r-only   # now also checks output\r2 against the published values
-```
-
-Status: 372 of 410 shared ids agree to 1e-6 or better; the rest agree to 1e-3 (multinomial: `nnet` stops early, the exact solution is `alt`'s; ordinal: 2e-5). Both pass 76/76 acceptance checks. This is **not** the protocol's two-language check: Stata is still required for that, and the report must say so until it has run.
-
-### Finish Phase 1 without Stata
-
-```powershell
-.\run.ps1 R\master.R
-.\run.ps1 R\alt\alt_master.R
-.\run.ps1 R\08b_compare_r_alt.R
-.\run.ps1 R\07_acceptance.R --no-stata
-```
-
-The last line prints "Phase 1 criteria met with two independent R implementations". Stata files stay in `stata/` but nothing depends on them.
-
-## No Stata licence? Hand the Stata run to someone who has it
-
-`handoff\stata-handoff.zip` holds the Phase 1 do-files, the mapping file and the two Ofcom files, with one-page instructions (`handoff/HANDOFF.md`). They run it once and send back the `output\stata` folder. Put that folder at `output\stata` here, then run `.\run.ps1 R\07_acceptance.R` and `.\run.ps1 R\08_compare_runs.R`. Rebuild the zip after any change to a Stata file: `.\make_handoff.ps1`.
-
-## What you must supply
-
-1. Ofcom *Adults' Media Literacy Tracker 2025* respondent file in `data/raw/` (read-only) and the youth *Children and Parents Media Literacy Tracker 2025-26* file. Both are public-source Ofcom data (source data (c) Ofcom).
-2. `config/mapping.csv` is filled and VERIFIED against the downloaded files (see `docs/research_log.md`). Re-check it if Ofcom reissues either file.
-
-## Phase 1-2: reproduce and compare (protocol s2-s5, s11-s12)
+## Repository layout
 
 ```
-Rscript R/master.R                 # 01 inspect, 02 cohort, 03 estimates, 04 models, 05 paired model, 06 youth survey
-stata -b do stata/master.do        # the same, independently, from the same raw files
-Rscript R/07_acceptance.R --r-only # interim, no Stata licence; without the flag it needs Stata results too
-Rscript R/07_acceptance.R          # every p4/p5/p6/p13 count and estimate, per language
-Rscript R/08_compare_runs.R        # R vs Stata exports, tolerance 0.00001
+R/                 numbered pipeline (00-14), acceptance and comparison scripts
+  alt/             independent second implementation of phases 1-2
+  synthetic/       generator for the invented test data
+stata/             Stata scripts for the same analyses (written, not yet run)
+config/            codebook mapping, published values, power-simulation inputs
+instruments/       claim worksheet and pool, scale items, codebooks, Delphi materials
+docs/              usage guide, research log, final report, reviewer guides
+handoff/           instructions for running the Stata scripts elsewhere
+output/            result files from the runs (aggregates only)
+run*.ps1           PowerShell launchers
 ```
 
-| Protocol | Where |
+## Verification
+
+| Check | Result |
 |---|---|
-| p4 selection sequence (7,533 to 391) and weighted tables | `R/02`, `R/03`; `stata/01`, `stata/02` |
-| p5 weighted logit, robust SE, adjusted probabilities, alternatives (unweighted, 20 unsure both ways, ordinal, multinomial, A5, interaction, qualification checks) | `R/04`; `stata/03` |
-| p6 paired model (782 rows, interaction OR 1.49) | `R/05`; `stata/04` |
-| p3 youth survey, harmonised separately | `R/06`; `stata/05`; `docs/comparability.md` |
-| p13 acceptance tests; expected values | `R/07`; `config/expected.csv` |
+| Published counts and estimates (66 adult, 10 youth) | 76 of 76 pass |
+| First R run vs independent implementation (410 shared results) | 372 agree to 1e-6 or better; 38 to 1e-3 or better |
+| Phases 3-5 scripts, end to end on invented data | all six run |
+| CI | every R script parses; the codebook mapping has no unverified rows |
 
-## Phase 3-5: new data collection (needs approvals first, see `docs/research_log.md`)
+The independent implementation (`R/alt/`) uses base R and `haven` only, with no shared code or cleaned data, and reads the same raw files and codebook.
 
-| Step | Where |
+## Status and limits
+
+- **No Stata run.** The protocol asks for R and Stata. Phase 1 is closed with two independent R implementations instead, recorded as a deviation in [`docs/research_log.md`](docs/research_log.md). The Stata scripts were read line by line against the R code but never executed. To run them, use [`handoff/HANDOFF.md`](handoff/HANDOFF.md).
+- **No fieldwork.** The claim pool, power-simulation inputs, ethics approvals, recruitment and all participant data must come from real people. Templates and guides are in `docs/` and `instruments/`.
+- **Not built on purpose.** The structural model (the protocol makes it conditional on reviewer judgement) and Phase 6 outputs.
+
+## Documentation
+
+| File | Contents |
 |---|---|
-| Sample size by simulation (80% power, two-sided 5%) | `R/09_power_sim.R`, `config/power_inputs.csv`; questions to agree the inputs: `docs/power_inputs_questions.md` |
-| Equal randomisation, four claims per reader | `R/10_randomise.R`, `instruments/claim_pool.csv` (empty until `R/10a_build_pool.R` builds it from `instruments/claim_worksheet.csv`; see `docs/claim_pool_guide.md`) |
-| Verification accuracy, mixed model, ICC | `R/11_task_analysis.R`; `stata/06_task_checks.do` |
-| Scale items R1-R3, V1-V3; EFA, CFA, omega | `instruments/scale_items.csv`, `R/12_scale_validation.R`; `stata/07_scale_checks.do` |
-| Interaction coding, sequences, classifier, near-duplicates | `instruments/interaction_codebook.csv`, `R/13_interactions.R`; `stata/08_text_and_ratings.do` |
-| Delphi classification and Kendall's W | `instruments/delphi_panel.md`, `delphi_statements.csv`, `R/14_delphi.R` |
-| Evidence review plan | `docs/evidence_review_log.csv` |
-| File formats for the new data | `instruments/data_dictionary.csv` |
+| [`docs/usage.md`](docs/usage.md) | Every run command and the map from protocol sections to files |
+| [`docs/final_project_report.md`](docs/final_project_report.md) | Results, verification, deviations, what remains |
+| [`docs/research_log.md`](docs/research_log.md) | Decisions, deviations and analyst choices |
+| [`docs/comparability.md`](docs/comparability.md) | What can and cannot be compared between the two surveys |
+| [`docs/claim_pool_guide.md`](docs/claim_pool_guide.md) | How reviewers build the verified claim pool |
+| [`docs/power_inputs_questions.md`](docs/power_inputs_questions.md) | Questions to agree the power-simulation inputs |
 
-## Deliberately not built
+## Contributing, citation, licence
 
-- SEM (p8): the protocol makes it conditional on reviewer judgement after validation. `R/12` produces the evidence and stops.
-- Stimuli, answer keys and the evidence pack: they must be written and verified by two reviewers.
-- Power inputs, ethics approvals, panel recruitment: they need agreement with real people; see the log.
-- Manuscript and plain-language brief (Phase 6).
+See [`CONTRIBUTING.md`](CONTRIBUTING.md). To cite the software use [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button). Code, instruments and documents are MIT licensed ([`LICENSE`](LICENSE)). The Ofcom data is not covered by that licence.
 
-## Reproducibility
-
-Run in a fresh session. `R/master.R` writes `output/r/sessionInfo.txt` and `master.log`; run `renv::init()` then `renv::snapshot()` once to lock versions.
-`stata/master.do` writes `output/stata/master.log`. Seeds are fixed in `R/00_setup.R`. Participant-level files stay out of any release (`.gitignore`).
-R packages used: dplyr, tidyr, readr, haven, survey, sandwich, nnet, ordinal, lme4, psych, lavaan, quanteda, topicmodels (optional).
-
-## Licence
-
-Code, instruments and documents: MIT (see `LICENSE`). The Ofcom survey data is not included or covered: it is (c) Ofcom, downloaded separately into `data/raw/` under Ofcom's own terms.
+This is an independent project and is not affiliated with Ofcom.

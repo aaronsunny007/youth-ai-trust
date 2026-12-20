@@ -1,5 +1,6 @@
 # Participant-level data is never part of the public release (protocol p13)
-data/raw/
+data/raw/*
+!data/raw/README.md
 data/derived/
 data/task/*.csv
 data/interaction/*.csv

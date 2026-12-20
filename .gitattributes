@@ -1,0 +1,4 @@
+* text=auto
+*.sav binary
+*.zip binary
+*.rds binary

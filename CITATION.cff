@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below. The Ofcom survey data it analyses is separate and must be cited to Ofcom."
+title: "Young people's trust in generative AI: reproducible research workflow"
+type: software
+authors:
+  - name: "aaronsunny007"
+repository-code: "https://github.com/aaronsunny007/youth-ai-trust"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-20
+abstract: "R workflow, instruments and acceptance tests implementing a UK research protocol on young people's trust in generative AI. Reproduces preliminary survey findings from public Ofcom data and provides tested scripts for the behavioural, measurement, interaction and Delphi phases."
+keywords:
+  - generative AI
+  - survey analysis
+  - reproducible research
+  - Delphi method
+  - R
