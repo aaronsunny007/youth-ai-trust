@@ -1,0 +1,32 @@
+file,field,description,values
+data/task/responses.csv,reader_id,Pseudonymous reader key (contact key stored separately),text
+data/task/responses.csv,arm,Assigned format; analysed as assigned,inline|list
+data/task/responses.csv,story_id,Fictional local news item,text
+data/task/responses.csv,claim_id,Claim drawn from the verified pool,text
+data/task/responses.csv,shown_order,Independently rotated order,integer
+data/task/responses.csv,claim_key,Answer key after two independent reviewers resolved conflicts,supported|contradicted
+data/task/responses.csv,key_passage,Passage in the evidence pack that supports the key,text
+data/task/responses.csv,response,Reader judgement; unsure is allowed,supported|contradicted|unsure
+data/task/responses.csv,passage,Supporting passage the reader identified (blank if none),text
+data/task/responses.csv,source_visit,Reader opened a source (optional source request),0|1
+data/task/responses.csv,confidence,Self-reported confidence (recorded apart from accuracy),1-5
+data/task/responses.csv,trust,Reported trust (recorded apart from accuracy),1-5
+data/task/responses.csv,withdrawn,Reader withdrew (logged apart from unsure answers),0|1
+data/task/scale.csv,reader_id,Pseudonymous reader key,text
+data/task/scale.csv,R1..R3 V1..V3,Draft items from instruments/scale_items.csv,1-5; 6 = cannot judge
+data/interaction/turns.csv,reader_id,Pseudonymous reader key,text
+data/interaction/turns.csv,session_id,One conversation task,text
+data/interaction/turns.csv,task,Each participant does one of each in random order,factual|creative
+data/interaction/turns.csv,turn,Turn order within session,integer
+data/interaction/turns.csv,speaker,,user|assistant
+data/interaction/turns.csv,text,Redacted text (names and locations removed before analysis),text
+data/interaction/turns.csv,code,Adjudicated reviewer code (blank if not reviewed),evidence_request|challenge|revision|creator_attribution|none
+data/interaction/turns.csv,code_a / code_b,Two reviewers' independent labels on the double-coded sample,same as code
+data/interaction/turns.csv,revision_by,Who changed the claim,user|assistant
+data/interaction/turns.csv,revision_matches,Whether the revision matches the evidence,0|1
+data/delphi/ratings.csv,participant_id,Pseudonymous panel key,text
+data/delphi/ratings.csv,group,Primary group chosen by the participant,young_adult|parent_carer|creator|researcher|practitioner
+data/delphi/ratings.csv,statement_id,Revised statements receive new identifiers,text
+data/delphi/ratings.csv,round,,1|2
+data/delphi/ratings.csv,rating,1 strongly oppose to 5 strongly support; UTJ = unable to judge,1-5|UTJ
+data/delphi/ranks.csv,participant_id / statement_id / rank,Separate ranking of the same proposals by the same participants,text / text / number

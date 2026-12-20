@@ -1,0 +1,11 @@
+id,value,tol,source
+youth.base_n,825,0,Ofcom youth data tables main set Table 165 unweighted base 13-17s aware of AI
+youth.n1617,327,0,Table 165 unweighted base 16-17
+youth.a4.more.pct,9.2,0.2,Table 165 weighted counts 60/650 (counts are rounded)
+youth.a4.same.pct,31.2,0.2,Table 165 203/650
+youth.a4.less.pct,42.8,0.2,Table 165 278/650
+youth.a4.unsure.pct,16.8,0.2,Table 165 109/650 (Don't know)
+youth1617.a4.more.pct,8.6,0.3,Table 165 22/256
+youth1617.a4.same.pct,30.5,0.3,Table 165 78/256
+youth1617.a4.less.pct,43.4,0.3,Table 165 111/256
+youth1617.a4.unsure.pct,17.6,0.3,Table 165 45/256 (Don't know)

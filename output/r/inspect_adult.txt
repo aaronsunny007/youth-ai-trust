@@ -1,0 +1,96 @@
+rows: 7533
+== MODULEA
+
+   0    1 
+3765 3768 
+labels:
+     Not MODULE 1 
+       0        1 
+== S3
+
+   2    3    4    5    6    7    8 
+1035 1211 1217 1223 1152  875  820 
+labels:
+         Under 16    16 to 24 years    25 to 34 years    35 to 44 years 
+                1                 2                 3                 4 
+   45 to 54 years    55 to 64 years    65 to 74 years  75 years or over 
+                5                 6                 7                 8 
+Prefer not to say 
+                9 
+== A2
+
+   1    2    3    4 <NA> 
+2061 1269   61  377 3765 
+labels:
+          Yes            No    Don't know UNAWARE OF AI 
+            1             2             3             4 
+== A3H
+
+   0    1 <NA> 
+2821  947 3765 
+labels:
+                                                          Not 
+                                                            0 
+For factual information e.g. news, weather, general knowledge 
+                                                            1 
+== A3C
+
+   0    1 <NA> 
+2953  815 3765 
+labels:
+                                                     Not 
+                                                       0 
+For fun or creative tasks e.g. to create images or songs 
+                                                       1 
+== A3J
+
+   0    1 <NA> 
+3751   17 3765 
+labels:
+       Not Don't know 
+         0          1 
+== A4
+
+   1    2    3    4 <NA> 
+ 246  876 1841  311 4259 
+labels:
+                More than one written by a person 
+                                                1 
+The same as I would trust one written by a person 
+                                                2 
+                Less than one written by a person 
+                                                3 
+                                       Don't know 
+                                                4 
+== A5
+
+   1    2    3    4    5    6 <NA> 
+ 348 1144  935  573  214   60 4259 
+labels:
+                     Very confident                    Fairly confident 
+                                  1                                   2 
+Neither confident nor not confident                  Not very confident 
+                                  3                                   4 
+               Not at all confident                          Don't know 
+                                  5                                   6 
+== SEG
+
+   1    2    3    4    5 
+2101 2159 1313 1942   18 
+labels:
+                           AB                            C1 
+                            1                             2 
+                           C2                            DE 
+                            3                             4 
+Don't know/ Prefer not to say 
+                            5 
+== P_METHOD
+
+   2    3 
+5449 2084 
+labels:
+      CATI        Web       CAPI Don't Know 
+         1          2          3          4 
+== weight
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs 
+ 0.0746  0.7645  1.0265  0.9999  1.2417  3.8326      32 

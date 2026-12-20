@@ -1,0 +1,12 @@
+# Participant-level data is never part of the public release (protocol p13)
+data/raw/
+data/derived/
+data/task/*.csv
+data/interaction/*.csv
+data/delphi/*.csv
+output/**/res_*.csv.bak
+
+# generated or licensed: rebuild with run_synthetic.ps1 / make_handoff.ps1; raw data is © Ofcom and stays out of the repo
+synthetic_run/
+handoff/*.zip
+output/r/master.log

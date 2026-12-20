@@ -1,0 +1,11 @@
+Tests of nominal effects
+
+formula: ord ~ facts + creative + c2de + mode3
+         Df  logLik    AIC     LRT Pr(>Chi)    
+<none>      -347.03 706.06                     
+facts     1 -346.97 707.93  0.1262 0.722402    
+creative  1 -345.54 705.09  2.9707 0.084783 .  
+c2de      1 -345.55 705.09  2.9687 0.084887 .  
+mode3     1 -341.08 696.16 11.8979 0.000562 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1

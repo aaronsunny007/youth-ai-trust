@@ -1,0 +1,67 @@
+id,value,tol,source
+cohort.all.n,7533,0,p4 selection table
+cohort.module_a.n,3768,0,p4
+cohort.module_a.removed,3765,0,p4
+cohort.eligible.n,3274,0,p4
+cohort.eligible.removed,494,0,p4
+cohort.age1624.n,501,0,p4
+cohort.age1624.removed,2773,0,p4
+cohort.ai_users.n,416,0,p4
+cohort.ai_users.removed,85,0,p4
+cohort.weighted.n,413,0,p4
+cohort.weighted.removed,3,0,p4
+cohort.purpose_grade.n,411,0,p4
+cohort.purpose_grade.removed,2,0,p4
+cohort.definite.n,391,0,p4
+cohort.definite.removed,20,0,p4
+young.n_w,498,0,p4 text
+young.more.pct,6.8,0.051,p4 text
+young.same.pct,26.8,0.051,p4 text
+young.less.pct,61.6,0.051,p4 text
+young.unsure.pct,4.8,0.051,p4 text
+age2534.less.pct,46.4,0.051,p4 text
+sub.facts1.n,161,0,p4 table
+sub.facts1.pct,54.8,0.051,p4 table
+sub.facts1.lo,46.5,0.051,p4 table
+sub.facts1.hi,63.1,0.051,p4 table
+sub.facts0.n,252,0,p4 table
+sub.facts0.pct,61.2,0.051,p4 table
+sub.facts0.lo,54.8,0.051,p4 table
+sub.facts0.hi,67.6,0.051,p4 table
+sub.creative1.n,182,0,p4 table
+sub.creative1.pct,60.9,0.051,p4 table
+sub.creative1.lo,53.3,0.051,p4 table
+sub.creative1.hi,68.4,0.051,p4 table
+sub.creative0.n,231,0,p4 table
+sub.creative0.pct,57.2,0.051,p4 table
+sub.creative0.lo,50.4,0.051,p4 table
+sub.creative0.hi,64.1,0.051,p4 table
+sub.diff_facts,6.4,0.051,p4 interpretation
+primary.or.facts,0.76,0.0051,p5 table
+primary.lo.facts,0.48,0.0051,p5 table
+primary.hi.facts,1.19,0.0051,p5 table
+primary.or.creative,1.21,0.0051,p5 table
+primary.lo.creative,0.78,0.0051,p5 table
+primary.hi.creative,1.89,0.0051,p5 table
+primary.or.c2de,1.34,0.0051,p5 table
+primary.lo.c2de,0.84,0.0051,p5 table
+primary.hi.c2de,2.13,0.0051,p5 table
+primary.or.mode3,0.92,0.0051,p5 table
+primary.lo.mode3,0.51,0.0051,p5 table
+primary.hi.mode3,1.66,0.0051,p5 table
+primary.all_ci_include_1,1,0,p5 text
+adj.p_facts1,57.7,0.051,p5 text
+adj.p_facts0,64.3,0.051,p5 text
+adj.diff,-6.6,0.051,p5 text
+unweighted.or.facts,0.81,0.0051,p5 alternatives
+unsure_cmp.or.facts,0.74,0.0051,p5 alternatives
+unsure_low.or.facts,0.79,0.0051,p5 alternatives
+alt.facts_ci_include_1,1,0,p5 alternatives
+paired.rows,782,0,p6
+paired.neither,143,0,p6 table
+paired.facts_only,76,0,p6 table
+paired.creative_only,97,0,p6 table
+paired.both,75,0,p6 table and p13
+paired.or.cr:less,1.49,0.0051,p6 text
+paired.lo.cr:less,0.83,0.0051,p6 text
+paired.hi.cr:less,2.70,0.0051,p6 text

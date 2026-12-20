@@ -1,0 +1,10 @@
+param,values,status
+nsim,1000,ANALYST
+claims_per_reader,4,PROTOCOL
+baseline,0.4;0.5;0.6,PLACEHOLDER
+effect,0.10,PLACEHOLDER
+reader_sd,0.5;1,PLACEHOLDER
+claim_sd,0.5;1,PLACEHOLDER
+dropout,0.05;0.15,PLACEHOLDER
+claim_pool,12,PLACEHOLDER
+n_per_arm,50;100;150;200;250;300;400,PLACEHOLDER

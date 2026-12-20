@@ -1,0 +1,13 @@
+claim_id,story_id,claim_text,author_key,author_passage,r1_name,r1_key,r1_passage,r2_name,r2_key,r2_passage,resolution_note,final_key,final_passage
+C01,S1,The main pool at Harrowmere Leisure Centre reopens on 18 May.,supported,leisure_notice,,,,,,,,,
+C02,S1,The pool refurbishment is paid for by a national lottery grant.,contradicted,council_budget,,,,,,,,,
+C03,S1,Children's swimming lessons will be held on Saturday mornings in the teaching pool.,supported,leisure_timetable,,,,,,,,,
+C04,S1,Adult lane swimming continues during the closure.,contradicted,leisure_timetable,,,,,,,,,
+C05,S2,From July 2026 weekday daytime buses on Route 14 will come every 20 minutes.,supported,bus_notice,,,,,,,,,
+C06,S2,Weekend buses on Route 14 will also run every 20 minutes.,contradicted,bus_notice,,,,,,,,,
+C07,S2,A single fare on Route 14 will stay at £2.00 until at least the end of 2026.,supported,bus_fares,,,,,,,,,
+C08,S2,Most respondents to the council's spring survey named cost as their main concern.,contradicted,bus_survey,,,,,,,,,
+C09,S3,Entry to the Harrowmere Spring Fair is free.,supported,fair_programme,,,,,,,,,
+C10,S3,Visitors can park on Riverside Field on the day of the fair.,contradicted,fair_programme,,,,,,,,,
+C11,S3,Fifteen of the booked stalls will sell food.,supported,fair_stalls,,,,,,,,,
+C12,S3,No more than 1000 people will be allowed on the site at one time.,contradicted,fair_safety,,,,,,,,,

@@ -1,0 +1,60 @@
+rows: 5008
+== ALLOCATEDCHILD_AGE
+
+  1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18 
+122 116 170 229 218 226 251 250 337 312 316 349 351 325 373 367 353 343 
+labels:
+6 - 12 months        Aged 1        Aged 2        Aged 3        Aged 4 
+            1             2             3             4             5 
+       Aged 5        Aged 6        Aged 7        Aged 8        Aged 9 
+            6             7             8             9            10 
+      Aged 10       Aged 11       Aged 12       Aged 13       Aged 14 
+           11            12            13            14            15 
+      Aged 15       Aged 16       Aged 17 
+           16            17            18 
+== QC39AI
+
+   1    2    3 <NA> 
+1949  992   47 2020 
+labels:
+       Yes         No Don’t know 
+         1          2          3 
+== QC40_2
+
+   0    1 <NA> 
+ 556  434 4018 
+labels:
+    Not For fun 
+      0       1 
+== QC40_6
+
+   0    1 <NA> 
+ 775  215 4018 
+labels:
+                    Not To make images or songs 
+                      0                       1 
+== QC40_7
+
+   0    1 <NA> 
+ 708  282 4018 
+labels:
+                                                  Not 
+                                                    0 
+For information e.g. news, weather, general knowledge 
+                                                    1 
+== A4
+
+   1    2    3    4 <NA> 
+  77  244  359  145 4183 
+labels:
+                More than one written by a person 
+                                                1 
+The same as I would trust one written by a person 
+                                                2 
+                Less than one written by a person 
+                                                3 
+                                       Don’t know 
+                                                4 
+== weight
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+ 0.0539  0.3516  0.9661  1.0001  1.3396  4.0982 

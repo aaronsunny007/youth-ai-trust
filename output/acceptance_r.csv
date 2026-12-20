@@ -1,0 +1,77 @@
+id,value,tol,source,got,pass,language
+cohort.all.n,7533,0,p4 selection table,7533,TRUE,r
+cohort.module_a.n,3768,0,p4,3768,TRUE,r
+cohort.module_a.removed,3765,0,p4,3765,TRUE,r
+cohort.eligible.n,3274,0,p4,3274,TRUE,r
+cohort.eligible.removed,494,0,p4,494,TRUE,r
+cohort.age1624.n,501,0,p4,501,TRUE,r
+cohort.age1624.removed,2773,0,p4,2773,TRUE,r
+cohort.ai_users.n,416,0,p4,416,TRUE,r
+cohort.ai_users.removed,85,0,p4,85,TRUE,r
+cohort.weighted.n,413,0,p4,413,TRUE,r
+cohort.weighted.removed,3,0,p4,3,TRUE,r
+cohort.purpose_grade.n,411,0,p4,411,TRUE,r
+cohort.purpose_grade.removed,2,0,p4,2,TRUE,r
+cohort.definite.n,391,0,p4,391,TRUE,r
+cohort.definite.removed,20,0,p4,20,TRUE,r
+young.n_w,498,0,p4 text,498,TRUE,r
+young.more.pct,6.8,0.051,p4 text,6.80179296561946,TRUE,r
+young.same.pct,26.8,0.051,p4 text,26.7660141304603,TRUE,r
+young.less.pct,61.6,0.051,p4 text,61.5973556523518,TRUE,r
+young.unsure.pct,4.8,0.051,p4 text,4.83483725156847,TRUE,r
+age2534.less.pct,46.4,0.051,p4 text,46.4341257227122,TRUE,r
+sub.facts1.n,161,0,p4 table,161,TRUE,r
+sub.facts1.pct,54.8,0.051,p4 table,54.7848417222526,TRUE,r
+sub.facts1.lo,46.5,0.051,p4 table,46.4812600985335,TRUE,r
+sub.facts1.hi,63.1,0.051,p4 table,63.0884233459717,TRUE,r
+sub.facts0.n,252,0,p4 table,252,TRUE,r
+sub.facts0.pct,61.2,0.051,p4 table,61.2196598894173,TRUE,r
+sub.facts0.lo,54.8,0.051,p4 table,54.8396007831921,TRUE,r
+sub.facts0.hi,67.6,0.051,p4 table,67.5997189956425,TRUE,r
+sub.creative1.n,182,0,p4 table,182,TRUE,r
+sub.creative1.pct,60.9,0.051,p4 table,60.8895312080838,TRUE,r
+sub.creative1.lo,53.3,0.051,p4 table,53.3338867132515,TRUE,r
+sub.creative1.hi,68.4,0.051,p4 table,68.4451757029162,TRUE,r
+sub.creative0.n,231,0,p4 table,231,TRUE,r
+sub.creative0.pct,57.2,0.051,p4 table,57.2149924276088,TRUE,r
+sub.creative0.lo,50.4,0.051,p4 table,50.3621947276047,TRUE,r
+sub.creative0.hi,64.1,0.051,p4 table,64.067790127613,TRUE,r
+sub.diff_facts,6.4,0.051,p4 interpretation,6.43481816716471,TRUE,r
+primary.or.facts,0.76,0.0051,p5 table,0.756392168436118,TRUE,r
+primary.lo.facts,0.48,0.0051,p5 table,0.479354024426023,TRUE,r
+primary.hi.facts,1.19,0.0051,p5 table,1.19354189871788,TRUE,r
+primary.or.creative,1.21,0.0051,p5 table,1.21289077455574,TRUE,r
+primary.lo.creative,0.78,0.0051,p5 table,0.777186036408564,TRUE,r
+primary.hi.creative,1.89,0.0051,p5 table,1.89285957555351,TRUE,r
+primary.or.c2de,1.34,0.0051,p5 table,1.34090133421296,TRUE,r
+primary.lo.c2de,0.84,0.0051,p5 table,0.842905775529621,TRUE,r
+primary.hi.c2de,2.13,0.0051,p5 table,2.13311670211817,TRUE,r
+primary.or.mode3,0.92,0.0051,p5 table,0.919535181093068,TRUE,r
+primary.lo.mode3,0.51,0.0051,p5 table,0.509011869173535,TRUE,r
+primary.hi.mode3,1.66,0.0051,p5 table,1.6611497697308,TRUE,r
+primary.all_ci_include_1,1,0,p5 text,1,TRUE,r
+adj.p_facts1,57.7,0.051,p5 text,57.70304932201,TRUE,r
+adj.p_facts0,64.3,0.051,p5 text,64.2846984986051,TRUE,r
+adj.diff,-6.6,0.051,p5 text,-6.58164917659505,TRUE,r
+unweighted.or.facts,0.81,0.0051,p5 alternatives,0.806701320367719,TRUE,r
+unsure_cmp.or.facts,0.74,0.0051,p5 alternatives,0.741100664083249,TRUE,r
+unsure_low.or.facts,0.79,0.0051,p5 alternatives,0.786807403695827,TRUE,r
+alt.facts_ci_include_1,1,0,p5 alternatives,1,TRUE,r
+paired.rows,782,0,p6,782,TRUE,r
+paired.neither,143,0,p6 table,143,TRUE,r
+paired.facts_only,76,0,p6 table,76,TRUE,r
+paired.creative_only,97,0,p6 table,97,TRUE,r
+paired.both,75,0,p6 table and p13,75,TRUE,r
+paired.or.cr:less,1.49,0.0051,p6 text,1.49445611109014,TRUE,r
+paired.lo.cr:less,0.83,0.0051,p6 text,0.826404809603517,TRUE,r
+paired.hi.cr:less,2.7,0.0051,p6 text,2.7025484871587,TRUE,r
+youth.base_n,825,0,Ofcom youth data tables main set Table 165 unweighted base 13-17s aware of AI,825,TRUE,r
+youth.n1617,327,0,Table 165 unweighted base 16-17,327,TRUE,r
+youth.a4.more.pct,9.2,0.2,Table 165 weighted counts 60/650 (counts are rounded),9.207492684607,TRUE,r
+youth.a4.same.pct,31.2,0.2,Table 165 203/650,31.2748850218578,TRUE,r
+youth.a4.less.pct,42.8,0.2,Table 165 278/650,42.7937189874235,TRUE,r
+youth.a4.unsure.pct,16.8,0.2,Table 165 109/650 (Don't know),16.7239033061117,TRUE,r
+youth1617.a4.more.pct,8.6,0.3,Table 165 22/256,8.52563681979086,TRUE,r
+youth1617.a4.same.pct,30.5,0.3,Table 165 78/256,30.4368304136321,TRUE,r
+youth1617.a4.less.pct,43.4,0.3,Table 165 111/256,43.2824611721921,TRUE,r
+youth1617.a4.unsure.pct,17.6,0.3,Table 165 45/256 (Don't know),17.7550715943849,TRUE,r

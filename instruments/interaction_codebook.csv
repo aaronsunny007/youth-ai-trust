@@ -1,0 +1,8 @@
+code,subcode,rule_for_observable_action,note
+evidence_request,,The user asks for a source or supporting passage. A generic request for more detail does not qualify.,
+challenge,,The user questions an assertion or points out a contradiction. Code polite and direct challenges alike.,
+revision,,The user or assistant changes a factual claim after a challenge.,Record who changed it (revision_by) and whether the revision matches the evidence (revision_matches).
+creator_attribution,asks_creator,The user asks who made the work.,Keep subcodes separate.
+creator_attribution,requests_permission,The user requests permission information.,Keep subcodes separate.
+creator_attribution,preserves_credit,The user preserves a credit.,Keep subcodes separate.
+none,,No observable action above.,
